@@ -96,3 +96,5 @@ gh api "repos/LY24038/LY24038.github.io/contents/<path>" -X PUT \
 - ima 更适合做**知识检索和问答**，不是 Git 那样的**双向文件同步**；真正的文件同步仍以 GitHub 仓库为准。
 - ima OpenAPI 凭证已配置到 `~/.config/ima/client_id` 与 `~/.config/ima/api_key`，API 鉴权已验证可用。
 - 已把这份交接记录写成 ima 新笔记，note_id 为 `7534522216239186`；如需更新内容，优先在 GitHub 仓库的 `CONTEXT.md` 修改，再同步到 ima 笔记。
+- 已把该笔记挂载到 ima 知识库 `WORK12` 的 `Codebuddy` 文件夹，并上传 `CONTEXT.md`、`README.md`、三个 HTML 案例/首页文件；CSS/JS 不在 ima 支持的类型内，未上传。
+- 已创建每小时自动化任务，检查文件与提交变化并增量追加到 ima 笔记；GitHub 仓库仍是文件真同步源。
