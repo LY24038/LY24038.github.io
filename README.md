@@ -2,9 +2,12 @@
 
 静态站点，无构建步骤、无第三方运行时依赖。部署到 GitHub Pages 的 `LY24038.github.io` 仓库。
 
+换设备继续工作前，先读 `CONTEXT.md`，它是本项目的跨设备交接记录。
+
 ## 结构
 
 ```
+CONTEXT.md                     跨设备交接：今日对话纪要、决策、待办与常见坑
 index.html                     首页：关于我 + 经历 + 协作方法 + 两个案例入口
 cases/teleop-docs.html         案例 01：遥操作产品文档架构调整
 cases/crowdsourcing-ui.html    案例 02：遥操作数据管理众包平台功能重构与体验设计
