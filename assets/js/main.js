@@ -149,6 +149,47 @@
     });
   }
 
+  /* product state machine demo */
+  const stateBtns = document.querySelectorAll("[data-state-demo]");
+  const stateDetail = document.querySelector("[data-state-detail]");
+  const stateCopy = {
+    draft: ["草稿 DRAFT", "发布方创建订单并预配设备。校验不通过不能发布；草稿可删除。"],
+    grab: ["待承接 PENDING_GRAB", "抢单模式入池，由执行方承接。已被抢、不合规或过期未承接会关闭。"],
+    progress: ["履约中 IN_PROGRESS", "执行方组织项目、Mission 与任务。核心字段冻结，变更走申请；终止需对方确认。"],
+    confirm: ["待发布方确认 PENDING_PUBLISHER_CONFIRM", "任务全部完成、无活动会话、预配撤销后由执行方显式提交；发布方可驳回进入争议。"],
+    done: ["完成 COMPLETED", "执行方确认收尾后完成，级联关闭项目并回收预配授权。"],
+    dispute: ["争议 DISPUTE", "结果不认可或终止被拒后进入岗位仲裁；裁决恢复履约或关闭订单。"]
+  };
+  if (stateBtns.length && stateDetail) {
+    stateBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const key = btn.getAttribute("data-state-demo");
+        const copy = stateCopy[key] || stateCopy.draft;
+        stateDetail.innerHTML = "<h4>" + copy[0] + "</h4><p>" + copy[1] + "</p>";
+        stateBtns.forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other === btn));
+        });
+      });
+    });
+  }
+
+  /* product role matrix demo */
+  const roleBtns = document.querySelectorAll("[data-role-demo]");
+  const rolePanels = document.querySelectorAll("[data-role-panel]");
+  if (roleBtns.length && rolePanels.length) {
+    roleBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const key = btn.getAttribute("data-role-demo");
+        rolePanels.forEach(function (panel) {
+          panel.classList.toggle("active", panel.getAttribute("data-role-panel") === key);
+        });
+        roleBtns.forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other === btn));
+        });
+      });
+    });
+  }
+
   /* footer year */
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
