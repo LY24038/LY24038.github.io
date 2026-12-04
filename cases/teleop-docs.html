@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="案例：与 AI 协作完成遥操作产品文档的信息架构调整、双语对齐与按方案条件渲染。">
+  <title>遥操作产品文档架构调整 · LY24038</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="返回首页">
+        <span class="brand-mark">LY</span>
+        <span>LY24038<small>产品文档 · 交互设计</small></span>
+      </a>
+      <nav class="nav" data-nav aria-label="主导航">
+        <a href="../index.html#method">协作方法</a>
+        <a href="../index.html#work">精选案例</a>
+        <a href="#main" aria-current="page">本案例</a>
+        <a href="https://github.com/LY24038" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换明暗主题"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 返回首页</a>
+        <span class="eyebrow">案例 01 · 文档架构</span>
+        <h1>把文档站从“模块清单”<br>重构成“任务路径”</h1>
+        <p class="lead">一个面向多版本、多购买方案、中英双语的产品文档站。我负责信息架构调整，并用 AI 完成批量重构、配图标注与一致性验证。</p>
+        <div class="case-facts">
+          <span class="tag">信息架构</span>
+          <span class="tag">多版本文档</span>
+          <span class="tag">中英对齐</span>
+          <span class="tag">条件渲染</span>
+          <span class="tag">AI 辅助验证</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-nav" aria-label="案例章节">
+      <div class="container">
+        <a href="#context">01 背景</a>
+        <a href="#boundary">02 边界</a>
+        <a href="#execute">03 执行</a>
+        <a href="#verify">04 验收</a>
+        <a href="#result">05 结果与沉淀</a>
+      </div>
+    </nav>
+
+    <!-- 01 -->
+    <section class="case-section" id="context">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">01</div>
+          <div>
+            <h2>背景与目标</h2>
+            <p>文档站内容在增长，但结构仍按内部模块组织，用户很难按自己的任务找到答案。</p>
+          </div>
+        </div>
+        <div class="prose" data-reveal>
+          <p>这个文档站同时服务多个产品代际、中英两种语言，以及十余种购买方案。原结构是“有什么模块就放什么栏目”，导致三个问题：用户不知道从哪开始；一篇长文堆完所有硬件说明，不同配置的用户看到大量无关内容；中英页面靠人工同步，容易漂移。</p>
+          <p>目标不是换一套标题，而是把信息架构改成<strong>按用户任务推进</strong>：先看安全与规范，再快速开始，然后适配机器人、认识硬件、操作软件、设置网络，最后才是升级与排障。</p>
+        </div>
+        <div class="metrics" data-reveal>
+          <div class="metric"><strong>8</strong><span>一级类目</span></div>
+          <div class="metric"><strong>4</strong><span>并行版本</span></div>
+          <div class="metric"><strong>11</strong><span>购买方案</span></div>
+          <div class="metric"><strong>2</strong><span>语言版本</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="case-section section-tint" id="boundary">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">02</div>
+          <div>
+            <h2>我给 AI 的边界</h2>
+            <p>先写清楚“什么不能动”，再让 AI 开始改；这些规则后来也成了项目规则文件的一部分。</p>
+          </div>
+        </div>
+        <div class="quote-grid" data-reveal>
+          <div class="quote">
+            <p>“中文是唯一基准；英文逐篇对齐，只保持 slug 稳定，不新增自定义标题字段。”</p>
+            <cite>内容基准规则</cite>
+          </div>
+          <div class="quote">
+            <p>“保修与服务策略的措辞不得改写；涉及口径时先说明影响，由人决定。”</p>
+            <cite>不可改项</cite>
+          </div>
+          <div class="quote">
+            <p>“图片标注文字与位置集中在配置里维护，标注覆盖在图片上，不烧进图片。”</p>
+            <cite>配图实现方式</cite>
+          </div>
+          <div class="quote">
+            <p>“预览服务运行期间不做全量冷构建；验证优先用低成本方式，避免把编辑器拖死。”</p>
+            <cite>工具使用边界</cite>
+          </div>
+        </div>
+        <div class="note" style="margin-top:20px" data-reveal>这些规则的价值在于：AI 不需要猜我的偏好，也不会在批量改造时越过红线。规则写在项目里，下一轮协作还能直接复用。</div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="case-section" id="execute">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">03</div>
+          <div>
+            <h2>AI 执行痕迹</h2>
+            <p>从结构重构到配图标注，AI 承担的是可批量、可核对的执行工作。</p>
+          </div>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <div class="timeline-item">
+            <h4>重构侧边栏分类</h4>
+            <p>把“机器人适配”改为“机器人适配与遥操”并前移；把“软件与网络”拆为软件操作手册、网络设置、版本与升级。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>拆分长文与归档旧页</h4>
+            <p>一篇 600 余行的硬件说明拆为多篇独立页面；旧页面移入不参与构建的归档目录，旧链接由重定向兜底。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>建立配图标注工作流</h4>
+            <p>定义两个自定义技能：一个用视觉模型识别标注位置、用脚本确定性绘制；另一个负责图片语义化命名且不破坏引用。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>双语同步</h4>
+            <p>新增与改名的页面逐篇补齐英文对照；中文删除的内容同步从英文侧移除，避免两边不一致。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>目录与方案选择联动</h4>
+            <p>为 11 种方案建立条件渲染与目录过滤逻辑，并生成结构化验证报告，逐项列出预期隐藏项。</p>
+          </div>
+        </div>
+
+        <div class="chips" data-reveal>
+          <span class="chip">sidebars config</span>
+          <span class="chip">i18n sync</span>
+          <span class="chip">AnnotatedImage</span>
+          <span class="chip">annotation config</span>
+          <span class="chip">client redirects</span>
+          <span class="chip">verification report</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="case-section section-tint" id="verify">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">04</div>
+          <div>
+            <h2>我的验收与纠偏</h2>
+            <p>AI 给出的改动必须能被对照、被实测、被解释。这里放三个可交互的验收切片。</p>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <div class="switcher" role="group" aria-label="切换信息架构前后">
+            <button type="button" data-switch="#ia-compare" data-state="before" aria-pressed="true">调整前</button>
+            <button type="button" data-switch="#ia-compare" data-state="after" aria-pressed="false">调整后</button>
+          </div>
+          <div class="compare" id="ia-compare">
+            <div class="compare-head"><span>侧边栏信息架构</span><span>脱敏结构示意</span></div>
+            <div class="compare-body">
+              <div class="compare-panel before">
+                <div class="tree" aria-label="调整前结构">
+                  <div class="l1">快速上手</div>
+                  <div class="l2">认识产品</div>
+                  <div class="l2">硬件说明（单页长文）</div>
+                  <div class="l1">关于软件</div>
+                  <div class="l2">软件操作</div>
+                  <div class="l2">网络设置</div>
+                  <div class="l1">进阶开发</div>
+                  <div class="l2">机器人适配</div>
+                  <div class="l1">其他</div>
+                </div>
+              </div>
+              <div class="compare-panel after">
+                <div class="tree" aria-label="调整后结构">
+                  <div class="l1">安全与规范</div>
+                  <div class="l1">快速开始</div>
+                  <div class="l1 hot">机器人适配与遥操</div>
+                  <div class="l1 hot">硬件说明</div>
+                  <div class="l2">分设备独立页面</div>
+                  <div class="l1 hot">软件操作手册</div>
+                  <div class="l1 hot">网络设置</div>
+                  <div class="l1 hot">版本与升级</div>
+                  <div class="l1">问题排查与售后</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:34px" data-reveal>
+          <h3 style="margin-bottom:12px">目录随方案变化：可交互验证</h3>
+          <p class="muted small" style="margin-bottom:18px">选择不同方案，右侧目录会隐藏当前配置下不可见的条目。这是真实项目中条件渲染验证逻辑的脱敏演示。</p>
+          <div class="scheme-demo">
+            <div class="scheme-panel">
+              <h4>购买方案</h4>
+              <div class="scheme-options">
+                <label><input type="radio" name="scheme" value="base" data-scheme checked> 基础版 · 含路由器</label>
+                <label><input type="radio" name="scheme" value="pro" data-scheme> 专业版 · 含手套</label>
+                <label><input type="radio" name="scheme" value="kit" data-scheme> 套装版 · 含服装</label>
+              </div>
+            </div>
+            <div class="toc-demo">
+              <h4>页面目录（模拟）</h4>
+              <ul class="toc-list" data-toc-list></ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:34px" data-reveal>
+          <h3 style="margin-bottom:16px">验收清单</h3>
+          <div class="checklist">
+            <div class="check"><i>✓</i><span>生产构建通过；构建中出现的“破损锚点”不是错误，而是条件隐藏生效的反证。</span></div>
+            <div class="check"><i>✓</i><span>11 种方案的目录隐藏逐项对照，预期隐藏项与实际隐藏项一致。</span></div>
+            <div class="check"><i>✓</i><span>中英页面成对检查：新增、改名、删除三类中英同步，无单边残留。</span></div>
+            <div class="check"><i>✓</i><span>配图标注位置由配置集中维护；改文案或挪引线不需要重新出图。</span></div>
+            <div class="check"><i>!</i><span>受预览环境限制，桌面端目录的最终表现需在真实部署后复验——我把这一条明确写进报告，而不是假装已验证。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="case-section" id="result">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">05</div>
+          <div>
+            <h2>结果与可复用方法</h2>
+            <p>最后留下的不是一次性的改动，而是能继续维护的结构和规则。</p>
+          </div>
+        </div>
+        <div class="prose" data-reveal>
+          <p>改版后，用户从“安全与规范 → 快速开始 → 适配与遥操 → 硬件 → 软件 → 网络 → 升级 → 排障”的任务路径进入文档；旧链接由重定向兜底；配图标注变成配置驱动；中英内容以中文为唯一基准维护。</p>
+          <p>这个方法可以迁移到任何“多配置 + 多语言 + 多版本”的文档站：<strong>先定基准和红线，再让 AI 批量改造，最后用结构化验证报告收口</strong>。AI 负责速度与覆盖，人负责判断与边界。</p>
+        </div>
+        <div class="chips" data-reveal>
+          <span class="chip">归档而非删除</span>
+          <span class="chip">配置驱动标注</span>
+          <span class="chip">双语单向基准</span>
+          <span class="chip">验证报告公开化</span>
+        </div>
+        <div style="margin-top:34px" data-reveal>
+          <a class="btn btn-primary" href="crowdsourcing-ui.html">看另一个案例：众包平台 UI 改造 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> LY24038 · 本页内容为脱敏后的公开作品集</span>
+      <span><a href="../index.html">返回首页</a> · <a href="https://github.com/LY24038" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

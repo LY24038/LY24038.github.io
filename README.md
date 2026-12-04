@@ -1,0 +1,32 @@
+# LY24038 个人求职主页
+
+静态站点，无构建步骤、无第三方运行时依赖。部署到 GitHub Pages 的 `LY24038.github.io` 仓库。
+
+## 结构
+
+```
+index.html                     首页：协作方法 + 两个案例入口
+cases/teleop-docs.html         案例 01：遥操作产品文档架构调整
+cases/crowdsourcing-ui.html    案例 02：众包平台 UI 与交互改造
+assets/css/style.css           样式（含明暗主题）
+assets/js/main.js              交互：主题、导航、前后切换、令牌复制、方案演示
+```
+
+## 本地预览
+
+```bash
+serve . -l 3000
+```
+
+然后打开 `http://localhost:3000`。也可以直接双击 `index.html` 查看，但部分浏览器会限制本地文件间的相对路径行为。
+
+## 内容维护约定
+
+- 所有展示内容均已脱敏，源文件来自本机其他项目，不直接引用其路径。
+- 案例页统一按五段式：背景 → 边界 → 执行 → 验收 → 结果。
+- 新增案例时复用 `cases/` 下的结构与 `assets/css/style.css` 中的组件类。
+- 不公开内部域名、部署路径、密钥、演示账号、个人邮箱或未定稿内容。
+
+## 部署
+
+推送到 `LY24038.github.io` 仓库的 `main` 分支后，在仓库 Settings → Pages 中选择 “Deploy from a branch”，来源为 `main` / `/ (root)`。
