@@ -94,4 +94,5 @@ gh api "repos/LY24038/LY24038.github.io/contents/<path>" -X PUT \
 
 - 把整个文件夹加入 ima 知识库后，可以跨设备搜索到 `CONTEXT.md`、案例页和经历描述。
 - ima 更适合做**知识检索和问答**，不是 Git 那样的**双向文件同步**；真正的文件同步仍以 GitHub 仓库为准。
-- 若希望我直接把这份交接记录写成 ima 笔记，需要先配置 ima OpenAPI 凭证：在 <https://ima.qq.com/agent-interface> 获取 Client ID 和 API Key，然后配置到 `~/.config/ima/client_id` 与 `~/.config/ima/api_key`（或对应环境变量）。
+- ima OpenAPI 凭证已配置到 `~/.config/ima/client_id` 与 `~/.config/ima/api_key`，API 鉴权已验证可用。
+- 已把这份交接记录写成 ima 新笔记，note_id 为 `7534522216239186`；如需更新内容，优先在 GitHub 仓库的 `CONTEXT.md` 修改，再同步到 ima 笔记。
