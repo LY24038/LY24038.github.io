@@ -7,9 +7,9 @@
 ```
 index.html                     首页：协作方法 + 两个案例入口
 cases/teleop-docs.html         案例 01：遥操作产品文档架构调整
-cases/crowdsourcing-ui.html    案例 02：遥操作数据管理众包平台 UI 与交互改造
+cases/crowdsourcing-ui.html    案例 02：遥操作数据管理众包平台功能重构与体验设计
 assets/css/style.css           样式（含明暗主题）
-assets/js/main.js              交互：主题、导航、前后切换、令牌复制、方案演示
+assets/js/main.js              交互：主题、导航、前后切换、令牌复制、状态机与权限矩阵演示
 ```
 
 ## 本地预览
