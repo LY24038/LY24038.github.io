@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="案例：与 AI 协作完成遥操作数据管理众包平台的 UI 设计令牌移植、数据运营大屏改造与交互原型验证。">
-  <title>遥操作数据管理众包平台 UI 与交互改造 · LY24038</title>
+  <meta name="description" content="案例：以高级产品经理视角重构遥操作数据管理众包平台的角色权限、履约状态机、功能范围与监管安全链路，并用设计原型落地。">
+  <title>遥操作数据管理众包平台：功能重构与体验设计 · LY24038</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/main.js" defer></script>
 </head>
@@ -37,15 +37,14 @@
       <div class="container">
         <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 返回首页</a>
         <span class="eyebrow">案例 02 · 遥操作数据管理众包平台</span>
-        <h1>把一套原型风格<br>系统性移植到生产前端</h1>
-        <p class="lead">遥操作数据管理众包平台页面多、角色多，视觉语言不统一。我用“设计令牌 → 布局壳 → 页面改造 → 实测验收”的路径，让 AI 完成可批量执行的部分。</p>
+        <h1>从角色权限到履约状态机<br>重构一条遥操作数据业务闭环</h1>
+        <p class="lead">这不是一次视觉改版。我重新定义了角色与权限、订单与任务状态机、功能增删边界和监管安全链路，最后用设计令牌与交互原型把新流程落到可操作的页面里。</p>
         <div class="case-facts">
+          <span class="tag">产品功能重构</span>
           <span class="tag">数据管理</span>
-          <span class="tag">设计令牌</span>
-          <span class="tag">深色控制台</span>
-          <span class="tag">交互原型</span>
-          <span class="tag">前端工程</span>
-          <span class="tag">提示词驱动</span>
+          <span class="tag">权限模型</span>
+          <span class="tag">履约状态机</span>
+          <span class="tag">体验设计</span>
         </div>
       </div>
     </section>
@@ -54,7 +53,7 @@
       <div class="container">
         <a href="#context">01 背景</a>
         <a href="#boundary">02 边界</a>
-        <a href="#execute">03 执行</a>
+        <a href="#scope">03 范围重构</a>
         <a href="#verify">04 验收</a>
         <a href="#result">05 结果与沉淀</a>
       </div>
@@ -67,18 +66,19 @@
           <div class="num">01</div>
           <div>
             <h2>背景与目标</h2>
-            <p>平台已有完整业务链路，但页面风格分散；需要把原型中验证过的视觉语言统一落地。</p>
+            <p>平台要管的不只是页面，而是一条从订单撮合到数据作业验收的完整业务链。</p>
           </div>
         </div>
         <div class="prose" data-reveal>
-          <p>这个平台连接任务发布方与遥操作执行方，包含订单、项目、任务、监管与安全接管等流程。角色和页面都很多，早期页面由不同模块独立演进，颜色、间距、按钮和面板样式并不一致。</p>
-          <p>设计侧已经有一套被认可的深色工业控制台风格：信号绿作为强调色，深色面板与淡绿边界构成控制室质感。我的目标不是把原型代码整包搬过来，而是<strong>提炼令牌与布局规则，再系统性移植到生产前端</strong>。</p>
+          <p>这个平台连接任务发布方与遥操作执行方，把一次作业从<strong>建单、预配设备、承接、项目与 Mission 编排、任务执行、会话监控、安全接管，一路管到验收、收尾与争议仲裁</strong>。它同时服务个人与企业主体，涉及发布、执行、监管、地勤和平台治理等多种角色。</p>
+          <p>接手时最大的问题不是“不好看”，而是<strong>业务语义互相冲突</strong>：旧 PRD 里还有“观察者”角色和观察槽位，但现场真正需要的是只读监控权与监管接管权的分离；订单 9 态、任务 3 态与需求中的 10 态、5 态不一致；验收驳回后任务却仍是完成态；项目还能被独立手工关闭，和订单终态级联规则打架。</p>
+          <p>我的目标因此分三层：先<strong>统一业务语义和权限边界</strong>，再<strong>冻结状态机与功能范围</strong>，最后才让页面、原型和视觉语言服务于这套新模型。</p>
         </div>
         <div class="metrics" data-reveal>
-          <div class="metric"><strong>12</strong><span>共享业务组件</span></div>
-          <div class="metric"><strong>35+</strong><span>页面路由</span></div>
-          <div class="metric"><strong>7</strong><span>交互原型</span></div>
-          <div class="metric"><strong>3</strong><span>改造层次</span></div>
+          <div class="metric"><strong>4</strong><span>账号类型</span></div>
+          <div class="metric"><strong>3</strong><span>作业槽位</span></div>
+          <div class="metric"><strong>10</strong><span>订单状态</span></div>
+          <div class="metric"><strong>5</strong><span>任务状态</span></div>
         </div>
       </div>
     </section>
@@ -89,99 +89,91 @@
         <div class="case-section-head" data-reveal>
           <div class="num">02</div>
           <div>
-            <h2>我给 AI 的边界</h2>
-            <p>提示词里最重的部分不是“做什么”，而是“不要做什么”。这是改造能安全落地的关键。</p>
+            <h2>我给 AI 与团队定的边界</h2>
+            <p>功能增删之前，先把“什么算做对了”写成可判定的规则；这些规则后来成了需求规格、提示词和验收清单。</p>
           </div>
         </div>
-
         <div class="quote-grid" data-reveal>
           <div class="quote">
-            <p>“先备份原文件，再覆盖；不删除共享模块，其他页面还在用。”</p>
-            <cite> backups first</cite>
+            <p>“不存在独立的观察者业务角色。槽位只有执行、监管、地勤；监控是只读能力，不是人员角色。”</p>
+            <cite>角色口径 —— 先删再建</cite>
           </div>
           <div class="quote">
-            <p>“不改路由、不改鉴权、不改其他页面；只搬内容区，不合并原型仓库。”</p>
-            <cite>改动范围</cite>
+            <p>“请求接管和执行接管不是同一权限。只有监管槽位人员能创建接管会话。”</p>
+            <cite>安全边界</cite>
           </div>
           <div class="quote">
-            <p>“CSS 必须加作用域前缀，同名类会串改其他大屏页面。”</p>
-            <cite>样式隔离</cite>
+            <p>“订单 10 态、任务 5 态一次替换到位；允许破坏性迁移，不做运行期双状态并存。”</p>
+            <cite>状态机决策</cite>
           </div>
           <div class="quote">
-            <p>“先构建通过，再逐项浏览器实测；最后报告改了哪些文件、备份在哪、实测结果如何。”</p>
-            <cite>验收要求</cite>
+            <p>“平台管理员不自动获得企业业务资源控制权；页面存在不等于流程完成，接口存在不等于现场验收通过。”</p>
+            <cite>权限与验收口径</cite>
           </div>
         </div>
-
-        <details class="note" style="margin-top:20px" data-reveal>
-          <summary style="cursor:pointer;font-weight:650;color:var(--text)">展开：提示词的结构（脱敏片段）</summary>
-          <div style="margin-top:14px;line-height:1.9">
-            <p><strong>素材</strong>：只读取指定目录下的两份原型源码副本，不去别处找。</p>
-            <p><strong>目标</strong>：目标路由显示原型的视觉，与评审稿一致；不合并仓库、不改路由与鉴权。</p>
-            <p><strong>步骤</strong>：备份 → 生成新组件 → 生成隔离样式 → 验证构建 → 浏览器实测 → 报告。</p>
-            <p><strong>边界</strong>：不改全局设计令牌、不引入额外样式框架、不触碰权限逻辑。</p>
-          </div>
-        </details>
+        <div class="note" style="margin-top:20px" data-reveal>
+          一期边界同样写死：结算与托管、远程时长额度、完整录制回放、MFA/SSO、开放 API 等明确移出范围。AI 在执行时不需要猜“要不要顺手加一个”，人和 AI 共用同一份不可改项。
+        </div>
       </div>
     </section>
 
     <!-- 03 -->
-    <section class="case-section" id="execute">
+    <section class="case-section" id="scope">
       <div class="container">
         <div class="case-section-head" data-reveal>
           <div class="num">03</div>
           <div>
-            <h2>AI 执行痕迹</h2>
-            <p>从设计令牌到页面落地，AI 做的是“有明确映射关系的搬运与替换”。</p>
+            <h2>范围重构：新增、删除、冻结</h2>
+            <p>这个案例真正的工作量在这里。UI 只是最后一层，前面是成体系的功能取舍。</p>
           </div>
         </div>
 
-        <h3 style="margin-bottom:16px" data-reveal>第一层：设计令牌</h3>
-        <div class="token-grid" data-reveal>
-          <div class="token" data-copy="#0d1410"><div class="token-swatch" style="background:#0d1410"></div><div class="token-meta"><code>--app-bg</code><span data-copy-label>#0d1410 · 点击复制</span></div></div>
-          <div class="token" data-copy="#1b2622"><div class="token-swatch" style="background:#1b2622"></div><div class="token-meta"><code>--app-panel</code><span data-copy-label>#1b2622 · 点击复制</span></div></div>
-          <div class="token" data-copy="#30403a"><div class="token-swatch" style="background:#30403a"></div><div class="token-meta"><code>--app-border</code><span data-copy-label>#30403a · 点击复制</span></div></div>
-          <div class="token" data-copy="#95c35b"><div class="token-swatch" style="background:#95c35b"></div><div class="token-meta"><code>--app-accent</code><span data-copy-label>#95c35b · 点击复制</span></div></div>
-          <div class="token" data-copy="#a8e05f"><div class="token-swatch" style="background:#a8e05f"></div><div class="token-meta"><code>accent / hover</code><span data-copy-label>#a8e05f · 点击复制</span></div></div>
-          <div class="token" data-copy="#7daf3f"><div class="token-swatch" style="background:#7daf3f"></div><div class="token-meta"><code>accent / active</code><span data-copy-label>#7daf3f · 点击复制</span></div></div>
+        <div class="switcher" role="group" aria-label="切换功能范围" data-reveal>
+          <button type="button" data-switch="#scope-compare" data-state="before" aria-pressed="true">新增 / 强化</button>
+          <button type="button" data-switch="#scope-compare" data-state="after" aria-pressed="false">删除 / 收敛</button>
+        </div>
+        <div class="compare" id="scope-compare" data-reveal>
+          <div class="compare-head"><span>功能范围决策</span><span>脱敏后的产品口径</span></div>
+          <div class="compare-body">
+            <div class="compare-panel before">
+              <div class="checklist">
+                <div class="check"><i>+</i><span><strong>账号与组织</strong>：四类账号注册登录、企业邀请与资格授回收、主体认证双人复核、账号找回。</span></div>
+                <div class="check"><i>+</i><span><strong>设备分级授权</strong>：所有权 → 订单预配 → 项目分配 → 任务/会话占用四级链路，退役前做阻塞检查。</span></div>
+                <div class="check"><i>+</i><span><strong>订单与履约</strong>：抢单/定向双模式、变更申请、结果确认与收尾、终止/争议/仲裁、时效自动关闭。</span></div>
+                <div class="check"><i>+</i><span><strong>任务编排</strong>：Mission DAG 与整体验收冻结，人工/模型任务、执行/监管/融合槽位与自动补位。</span></div>
+                <div class="check"><i>+</i><span><strong>监管与安全</strong>：四监控位聚合大屏、独立接管会话、急停二次确认与设备回执、等待接管队列。</span></div>
+                <div class="check"><i>+</i><span><strong>协作治理</strong>：消息中心、工单岗位池、脱敏审计、平台配置、订单/项目看板与实时事件。</span></div>
+              </div>
+            </div>
+            <div class="compare-panel after">
+              <div class="checklist">
+                <div class="check"><i>−</i><span><strong>观察者角色与观察槽位</strong>：连“有监管必配观察”“未监看阻塞新会话”一并废弃，改按任务级监控权 + 监管槽位授权。</span></div>
+                <div class="check"><i>−</i><span><strong>旧设备/任务模型页面</strong>：清理旧 MAC 流程、重复工作台与死路由，按角色拆分工作台。</span></div>
+                <div class="check"><i>−</i><span><strong>项目独立手工关闭</strong>：规格中删除该端点，只由订单终态触发级联关闭（现状差异单列待确认）。</span></div>
+                <div class="check"><i>−</i><span><strong>未真正接入的第三方服务</strong>：移除未接入的远程桌面/对象存储配置与 Mock 服务。</span></div>
+                <div class="check"><i>−</i><span><strong>二期能力</strong>：结算托管、远程时长额度、完整回放、MFA/SSO、开放 API 不混入一期。</span></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div style="margin-top:36px" data-reveal>
-          <h3 style="margin-bottom:14px">第二层：订单大屏移植的切分表</h3>
-          <p class="muted small" style="margin-bottom:18px">提示词把原型源码按行号切成“保留 / 删除 / 改名”三类，AI 只需要照表执行，人只需要照表核对。</p>
-          <div class="compare" id="split-compare">
-            <div class="compare-head">
-              <span>切分规则</span>
-              <span class="switcher" role="group" aria-label="切换切分规则">
-                <button type="button" data-switch="#split-compare" data-state="before" aria-pressed="true">必须删除</button>
-                <button type="button" data-switch="#split-compare" data-state="after" aria-pressed="false">必须保留</button>
-              </span>
-            </div>
-            <div class="compare-body">
-              <div class="compare-panel before">
-                <pre class="code-block"><span class="del">- 原型自带侧栏 / 顶栏 / 导航图标组件</span>
-<span class="del">- 全局字体声明与远程字体引用</span>
-<span class="del">- 全局 reset 与 app-shell 布局</span>
-<span class="del">- 额外样式框架导入</span>
-<span class="dim">  → 生产项目已有应用壳，重复会出现第二层导航</span></pre>
-              </div>
-              <div class="compare-panel after">
-                <pre class="code-block"><span class="add">+ KPI / 环形图 / 趋势图 / 订单表格</span>
-<span class="add">+ 分页 / 详情弹窗 / 刷新逻辑 / 页脚说明</span>
-<span class="add">+ 令牌与排版类，选择器加作用域前缀</span>
-<span class="dim">  → 导出函数名改为目标页面组件名</span>
-<span class="dim">  → 文件名不变，路由无需调整</span></pre>
-              </div>
-            </div>
+          <h3 style="margin-bottom:14px">先设计，再开发：AI 执行的产物链</h3>
+          <p class="muted small" style="margin-bottom:18px">我让 AI 做的不是“写页面”，而是把产品设计变成可核对的规格、原型和门禁。</p>
+          <div class="timeline">
+            <div class="timeline-item"><h4>PRD 与需求追踪</h4><p>把一期能力映射到页面与流程，明确“页面存在 ≠ 流程完成”，不输出虚假的完成率。</p></div>
+            <div class="timeline-item"><h4>状态机设计规格</h4><p>冻结订单 10 态、任务 5 态、禁止边与副作用；允许破坏性替换，禁止运行期双状态。</p></div>
+            <div class="timeline-item"><h4>独立交互原型</h4><p>监管聚合大屏、任务详情、会话监控三页原型，可在浏览器直接评审；用模拟状态覆盖断流、无席位、权限失效与等待回执。</p></div>
+            <div class="timeline-item"><h4>迁移门禁</h4><p>上线前检查授权、幂等、资源锁、二次确认、脱敏与多视口，写清楚哪些能力尚未接通。</p></div>
+            <div class="timeline-item"><h4>提示词与切分表</h4><p>订单大屏移植时，用行号级“保留/删除/改名”表格让 AI 执行、让人按表验收。</p></div>
           </div>
-        </div>
-
-        <div style="margin-top:28px" class="chips" data-reveal>
-          <span class="chip">prompt spec</span>
-          <span class="chip">line-range map</span>
-          <span class="chip">scoped CSS</span>
-          <span class="chip">before / after backups</span>
-          <span class="chip">handoff note</span>
+          <div class="chips" data-reveal>
+            <span class="chip">PRD → spec</span>
+            <span class="chip">prototype first</span>
+            <span class="chip">state machine</span>
+            <span class="chip">migration gate</span>
+            <span class="chip">prompt spec</span>
+          </div>
         </div>
       </div>
     </section>
@@ -192,25 +184,104 @@
         <div class="case-section-head" data-reveal>
           <div class="num">04</div>
           <div>
-            <h2>我的验收与纠偏</h2>
-            <p>构建通过只是最低门槛；真正验收靠浏览器实测值和相邻页面回归检查。</p>
+            <h2>验收：用产品规则检验页面</h2>
+            <p>状态机、权限矩阵与交互原型共同构成验收标准；视觉只是其中一层。</p>
           </div>
         </div>
 
-        <div class="checklist" data-reveal>
-          <div class="check"><i>✓</i><span>构建通过，无额外样式框架报错、无类型错误。</span></div>
-          <div class="check"><i>✓</i><span>目标页面只有一层侧栏与顶栏，没有原型的第二层应用壳。</span></div>
-          <div class="check"><i>✓</i><span>侧栏 240px、品牌区 84px、顶栏 84px、正文内边距 20px，逐项实测对齐。</span></div>
-          <div class="check"><i>✓</i><span>详情弹窗、分页、刷新可用；相邻大屏页面样式未被串改。</span></div>
-          <div class="check"><i>✓</i><span>交接说明明确写出“不要合并原型仓库”，把边界留给下一个接手的人。</span></div>
+        <div data-reveal>
+          <h3 style="margin-bottom:12px">履约状态机（可交互演示）</h3>
+          <p class="muted small" style="margin-bottom:16px">点击任一状态，看它的业务含义与允许动作。演示已脱敏，用于说明状态设计方法。</p>
+          <div class="state-flow" data-state-flow>
+            <button type="button" class="state-chip" data-state-demo="draft" aria-pressed="true">DRAFT</button>
+            <button type="button" class="state-chip" data-state-demo="grab" aria-pressed="false">PENDING_GRAB</button>
+            <button type="button" class="state-chip" data-state-demo="progress" aria-pressed="false">IN_PROGRESS</button>
+            <button type="button" class="state-chip" data-state-demo="confirm" aria-pressed="false">PENDING_CONFIRM</button>
+            <button type="button" class="state-chip" data-state-demo="done" aria-pressed="false">COMPLETED</button>
+            <button type="button" class="state-chip" data-state-demo="dispute" aria-pressed="false">DISPUTE</button>
+          </div>
+          <div class="state-detail" data-state-detail>
+            <h4>草稿 DRAFT</h4>
+            <p>发布方创建并预配设备。校验不通过不能发布；草稿可删除。</p>
+          </div>
         </div>
 
         <div style="margin-top:36px" data-reveal>
-          <h3 style="margin-bottom:14px">落地效果演示（脱敏重做）</h3>
-          <p class="muted small" style="margin-bottom:18px">下面是按同一套设计令牌重做的订单大屏示意，数据为演示数据，用于展示视觉语言与交互节奏。</p>
+          <h3 style="margin-bottom:12px">权限矩阵：监控不等于监管</h3>
+          <p class="muted small" style="margin-bottom:16px">切换角色，看同一套功能在不同身份下的可见范围与可操作能力。</p>
+          <div class="role-tabs" role="group" aria-label="切换角色">
+            <button type="button" class="state-chip" data-role-demo="supervisor" aria-pressed="true">监管人员</button>
+            <button type="button" class="state-chip" data-role-demo="pm" aria-pressed="false">项目经理</button>
+            <button type="button" class="state-chip" data-role-demo="admin" aria-pressed="false">企业管理员</button>
+            <button type="button" class="state-chip" data-role-demo="operator" aria-pressed="false">执行人员</button>
+          </div>
+          <div data-role-panel="supervisor" class="role-panel active">
+            <div class="matrix-wrap"><table class="matrix">
+              <tr><th>能力</th><th>结果</th><th>说明</th></tr>
+              <tr><td>监控有权任务</td><td class="yes">允许</td><td>本人负责监管的任务</td></tr>
+              <tr><td>进入聚合大屏</td><td class="yes">允许</td><td>有有效监管槽位</td></tr>
+              <tr><td>创建接管会话</td><td class="yes">允许</td><td>二次确认后先终止原会话</td></tr>
+              <tr><td>急停 / 停止</td><td class="yes">允许</td><td>需等待设备回执</td></tr>
+            </table></div>
+          </div>
+          <div data-role-panel="pm" class="role-panel">
+            <div class="matrix-wrap"><table class="matrix">
+              <tr><th>能力</th><th>结果</th><th>说明</th></tr>
+              <tr><td>监控有权任务</td><td class="yes">允许</td><td>所管理项目范围</td></tr>
+              <tr><td>进入聚合大屏</td><td class="yes">允许</td><td>数据仍按项目过滤</td></tr>
+              <tr><td>创建接管会话</td><td class="no">不允许</td><td>只能请求监管人员接管</td></tr>
+              <tr><td>任务履约流转</td><td class="yes">允许</td><td>提交、验收、归档</td></tr>
+            </table></div>
+          </div>
+          <div data-role-panel="admin" class="role-panel">
+            <div class="matrix-wrap"><table class="matrix">
+              <tr><th>能力</th><th>结果</th><th>说明</th></tr>
+              <tr><td>监控有权任务</td><td class="yes">允许</td><td>本企业订单与项目范围</td></tr>
+              <tr><td>进入聚合大屏</td><td class="yes">允许</td><td>数据仍按企业过滤</td></tr>
+              <tr><td>创建接管会话</td><td class="no">不允许</td><td>平台管理员也不自动越权</td></tr>
+              <tr><td>企业资源治理</td><td class="yes">允许</td><td>成员、资格、设备、责任区</td></tr>
+            </table></div>
+          </div>
+          <div data-role-panel="operator" class="role-panel">
+            <div class="matrix-wrap"><table class="matrix">
+              <tr><th>能力</th><th>结果</th><th>说明</th></tr>
+              <tr><td>监控有权任务</td><td class="yes">允许</td><td>本人责任任务</td></tr>
+              <tr><td>进入聚合大屏</td><td class="no">不允许</td><td>不因执行身份自动开放</td></tr>
+              <tr><td>创建接管会话</td><td class="no">不允许</td><td>可在有监管人时请求接管</td></tr>
+              <tr><td>执行会话</td><td class="yes">允许</td><td>任务状态与资源校验通过后</td></tr>
+            </table></div>
+          </div>
+        </div>
+
+        <div style="margin-top:36px" data-reveal>
+          <h3 style="margin-bottom:14px">验收清单</h3>
+          <div class="checklist">
+            <div class="check"><i>✓</i><span>订单 10 态、任务 5 态逐条对照，禁止边与驳回重做路径有明确语义。</span></div>
+            <div class="check"><i>✓</i><span>监管三页原型覆盖断流、无观看席位、权限失效、连接中等模拟状态。</span></div>
+            <div class="check"><i>✓</i><span>急停和结束会话区分“请求已发送 / 等待回执 / 设备确认”，不越权声明结果。</span></div>
+            <div class="check"><i>✓</i><span>设计令牌与布局壳分层落地，相邻页面不串样式，构建通过。</span></div>
+            <div class="check"><i>!</i><span>接口存在不等于现场验收通过；结算、完整回放等未实现能力明确列为边界，不包装成成果。</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:36px" data-reveal>
+          <h3 style="margin-bottom:14px">设计令牌（点击复制）</h3>
+          <div class="token-grid">
+            <div class="token" data-copy="#0d1410"><div class="token-swatch" style="background:#0d1410"></div><div class="token-meta"><code>--app-bg</code><span data-copy-label>#0d1410 · 点击复制</span></div></div>
+            <div class="token" data-copy="#1b2622"><div class="token-swatch" style="background:#1b2622"></div><div class="token-meta"><code>--app-panel</code><span data-copy-label>#1b2622 · 点击复制</span></div></div>
+            <div class="token" data-copy="#30403a"><div class="token-swatch" style="background:#30403a"></div><div class="token-meta"><code>--app-border</code><span data-copy-label>#30403a · 点击复制</span></div></div>
+            <div class="token" data-copy="#95c35b"><div class="token-swatch" style="background:#95c35b"></div><div class="token-meta"><code>--app-accent</code><span data-copy-label>#95c35b · 点击复制</span></div></div>
+            <div class="token" data-copy="#a8e05f"><div class="token-swatch" style="background:#a8e05f"></div><div class="token-meta"><code>accent / hover</code><span data-copy-label>#a8e05f · 点击复制</span></div></div>
+            <div class="token" data-copy="#7daf3f"><div class="token-swatch" style="background:#7daf3f"></div><div class="token-meta"><code>accent / active</code><span data-copy-label>#7daf3f · 点击复制</span></div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:36px" data-reveal>
+          <h3 style="margin-bottom:14px">数据运营大屏演示（脱敏重做）</h3>
+          <p class="muted small" style="margin-bottom:18px">按同一套设计令牌重做的数据运营大屏示意，数据为演示数据，用于展示状态可见性与操作节奏。</p>
           <div class="board-demo">
             <div class="board-top">
-              <strong>订单运营大屏 · 概念演示</strong>
+              <strong>数据运营大屏 · 概念演示</strong>
               <span><button type="button" data-refresh>刷新</button> <span data-stamp style="margin-left:10px;color:#9db19f;font-size:11px">—</span></span>
             </div>
             <div class="board-body">
@@ -222,16 +293,16 @@
               </div>
               <div class="board-lower">
                 <div class="board-panel">
-                  <h5>状态分布</h5>
+                  <h5>任务状态分布</h5>
                   <div class="donut"></div>
                   <div class="board-foot">信号绿体系 · 58 / 24 / 18</div>
                 </div>
                 <div class="board-panel">
-                  <h5>最近任务</h5>
+                  <h5>最近作业</h5>
                   <div class="board-rows">
                     <div class="board-row"><b>任务 A-1024</b><span>执行中</span><span>02:14</span></div>
                     <div class="board-row"><b>任务 A-1023</b><span>已完成</span><span>01:48</span></div>
-                    <div class="board-row"><b>任务 A-1022</b><span>待接管</span><span>00:36</span></div>
+                    <div class="board-row"><b>任务 A-1022</b><span>待监管</span><span>00:36</span></div>
                     <div class="board-row"><b>任务 A-1021</b><span>已完成</span><span>03:02</span></div>
                   </div>
                   <div class="board-foot">点击刷新可模拟状态更新</div>
@@ -250,18 +321,19 @@
           <div class="num">05</div>
           <div>
             <h2>结果与可复用方法</h2>
-            <p>改造结束后，平台有了一套统一的设计语言，也有一份能让别人接着改的交接说明。</p>
+            <p>最后留下的不是一套皮肤，而是一套能继续演进的产品语义和交付方法。</p>
           </div>
         </div>
         <div class="prose" data-reveal>
-          <p>设计令牌成为唯一来源，布局壳统一全平台，订单大屏完成移植，共享组件覆盖主要页面。更重要的是，提示词、切分表、备份文件和实测值形成了一条完整证据链：谁来定边界、AI 做了什么、人如何验收，都能回溯。</p>
-          <p>可复用的方法是：<strong>把设计变更写成可执行规格</strong>。行号切分表、作用域隔离要求、备份策略、实测清单——这些看起来“不设计”的文档，恰恰是保证 AI 产出能进生产代码的原因。</p>
+          <p>重构后，平台围绕<strong>订单 → 项目 → Mission → 任务 → 会话 → 验收 → 争议</strong>形成统一链路；角色从“观察者”收敛为执行、监管、地勤三类作业槽位；订单与任务状态机可判定、可迁移、可审计；监管接管与监控权分离，安全动作有回执语义；二期能力被明确隔离，不再混进一期叙事。</p>
+          <p>视觉层面的信号绿主题、共享组件和大屏交互，是让这套模型<strong>看得懂、操作得对</strong>的手段，而不是项目本身。作为产品经理，我更看重三件事：被删掉的角色有没有删干净，状态机的禁止边有没有被守住，原型能不能作为验收标准而不是装饰。</p>
+          <p>可复用的方法是：<strong>先写不可改项，再冻结业务语义，再让 AI 按规格批量执行，最后用矩阵和原型收口</strong>。AI 负责覆盖与速度，人负责判断、取舍和边界。</p>
         </div>
         <div class="chips" data-reveal>
-          <span class="chip">tokens first</span>
-          <span class="chip">scope isolation</span>
-          <span class="chip">measured acceptance</span>
-          <span class="chip">handoff ready</span>
+          <span class="chip">delete before build</span>
+          <span class="chip">state machine first</span>
+          <span class="chip">prototype as spec</span>
+          <span class="chip">UI as outcome</span>
         </div>
         <div style="margin-top:34px" data-reveal>
           <a class="btn btn-primary" href="teleop-docs.html">看另一个案例：文档架构调整 <span aria-hidden="true">→</span></a>
