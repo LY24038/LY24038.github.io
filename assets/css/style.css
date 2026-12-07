@@ -102,16 +102,11 @@ code, pre { font-family: var(--mono); }
 .brand-mark {
   width: 34px;
   height: 34px;
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: 0 0 auto;
   border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  background: #fff url("../favicon.png") center / 78% no-repeat;
 }
-
-[data-theme="dark"] .brand-mark { color: #102016; }
 
 .brand small {
   display: block;

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="案例：联想天禧智能体 AI 笔记（原个人知识库）的使用场景设计、用户需求洞察、功能创新与竞品取舍。">
+  <title>天禧智能体 AI 笔记 · 刘岩</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/style.css?v=7">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>刘岩<small>产品经理 · AI / 数据平台</small></span>
+      </a>
+      <nav class="nav" data-nav aria-label="主导航">
+        <a href="../index.html#about">关于我</a>
+        <a href="../index.html#experience">经历</a>
+        <a href="../index.html#work">精选案例</a>
+        <a href="#main" aria-current="page">本案例</a>
+        <a href="https://github.com/LY24038" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换明暗主题"></button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 返回首页</a>
+        <span class="eyebrow">案例 04 · 天禧智能体 AI 笔记</span>
+        <h1>从用户需求出发，<br>把 AI 笔记做成一条闭环</h1>
+        <p class="lead">2025 年夏天我在联想实习，负责天禧智能体「个人知识库」（后更名 AI 笔记）的使用场景设计与功能创新。我基于 100+ 份问卷和 12 场目标用户深度访谈，先把用户任务和链路断点摸清，再用竞品找能力空白，最后把创新点按痛感排成 P0 / P1 / P2——而不是先列一张功能愿望清单。</p>
+        <div class="case-facts">
+          <span class="tag">用户研究</span>
+          <span class="tag">使用场景设计</span>
+          <span class="tag">功能创新</span>
+          <span class="tag">竞品分析</span>
+          <span class="tag">优先级判断</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-nav" aria-label="案例章节">
+      <div class="container">
+        <a href="#context">01 背景</a>
+        <a href="#need">02 用户需求</a>
+        <a href="#design">03 场景与功能</a>
+        <a href="#competitor">04 竞品取舍</a>
+        <a href="#result">05 结果与验证</a>
+      </div>
+    </nav>
+
+    <!-- 01 -->
+    <section class="case-section" id="context">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">01</div>
+          <div>
+            <h2>背景与目标</h2>
+            <p>问题不是“功能够不够多”，而是链路有没有走完。</p>
+          </div>
+        </div>
+        <div class="prose" data-reveal>
+          <p>天禧智能体的个人知识库（后来统一叫 AI 笔记）承担的任务，是把散落在手机、PC、文档和图片里的个人信息，收进一个可对话的知识体。我围绕它做使用场景设计与下一版功能创新，输入包括 100+ 份问卷、12 场目标用户深度访谈、场景梳理、一份典型用户自评，以及六款产品的竞品实测。</p>
+          <p>我先给自己定了一个问题：<strong>用户真的缺更多场景，还是缺把每个场景走到底的那一步？</strong>调研给出的答案很一致——学习、办公、旅行、日常、创作五类场景都讲得通，但都停在“能问能答”，用户还得自己复制粘贴去排版、做 PPT、发出去。</p>
+          <p>所以我的工作目标不是再加两个场景，而是把“入库—整理—产出”两端补齐，并且说清楚为什么先补这两端。</p>
+        </div>
+        <div class="note" style="margin-top:24px" data-reveal>公开范围：只展示需求判断、场景与功能定义的方法；不含内部路线图、未定稿参数或非公开用户数据。</div>
+        <div class="metrics" data-reveal>
+          <div class="metric"><strong>5</strong><span>类核心使用场景</span></div>
+          <div class="metric"><strong>6</strong><span>款竞品对照</span></div>
+          <div class="metric"><strong>5</strong><span>项功能创新方向</span></div>
+          <div class="metric"><strong>3</strong><span>档优先级 P0 / P1 / P2</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="case-section section-tint" id="need">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">02</div>
+          <div>
+            <h2>用户需求洞察</h2>
+            <p>先弄清谁在用、要完成什么任务、卡在哪一步，再谈功能。</p>
+          </div>
+        </div>
+
+        <div class="prose" data-reveal>
+          <p><strong>谁在用。</strong>调研里反复出现三类人：学生要整合课程笔记、文献和实验数据，搭出学科框架；职场人要把项目复盘、代码经验、教学方法这类隐性经验转成可复用知识；知识创作者要整理灵感、案例和数据，支撑内容输出。三类人的工具不同，但任务结构相同。</p>
+          <p><strong>他们真正要完成的五件事。</strong>整合碎片信息、构建系统知识体系、实现知识复用、沉淀个人成长、增强知识关联。换句话说，用户要的不是“存得下”，而是“找得到、用得上、能长成体系”。这也是我把知识库理解为“外置大脑”而不是“资料夹”的原因。</p>
+        </div>
+
+        <div class="quote-grid" style="margin-top:28px" data-reveal>
+          <div class="quote">
+            <p>“我需要一个记录并整理知识，通过智能体辅助决策、计划的外置大脑。”</p>
+            <cite>用户一句话核心诉求</cite>
+          </div>
+          <div class="quote">
+            <p>“手稿导入后识别不出文字，只能手动输入；纸质笔记要先扫描成 PDF 再 OCR 才能入库。”</p>
+            <cite>入库端 · 图片与格式</cite>
+          </div>
+          <div class="quote">
+            <p>“手机记的会议要点靠微信传到电脑，忘了同步就漏了关键内容。”</p>
+            <cite>组织端 · 多端互通</cite>
+          </div>
+          <div class="quote">
+            <p>“找‘数据可视化’插件在菜单里翻了三层，花了 5 分钟。”</p>
+            <cite>触发端 · 插件可达性</cite>
+          </div>
+        </div>
+
+        <div class="strip-grid" style="margin-top:28px" data-reveal>
+          <div class="strip-item"><strong>入库端断点</strong><span>图片密集型资料进不了库，纸质材料要绕一圈扫描与 OCR</span></div>
+          <div class="strip-item"><strong>组织端断点</strong><span>分类混乱、知识体系不直观，跨文档关联靠人记</span></div>
+          <div class="strip-item"><strong>产出端断点</strong><span>回答只能复制粘贴，排版和成稿还要手工重做</span></div>
+          <div class="strip-item"><strong>触发端断点</strong><span>插件藏得深、容易忘记记录、跨格式导入麻烦</span></div>
+        </div>
+
+        <div class="note" style="margin-top:24px" data-reveal>其中一份典型用户自评给出 <strong>3/5</strong>，扣分点集中在图片读取、多端互通、插件难找；结合 100+ 份问卷的场景分布与 12 场访谈的链路描述，可以看出痛感不在“回答聪不聪明”，而在链路两端和工具可达性——需求判断必须落到链路，不能停在能力清单。</div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="case-section" id="design">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">03</div>
+          <div>
+            <h2>场景设计与功能创新</h2>
+            <p>场景地图不只写“用户会怎么用”，还写清“现在撑到哪、断在哪、能补什么”。</p>
+          </div>
+        </div>
+
+        <div class="matrix-wrap" data-reveal>
+          <table class="matrix">
+            <thead>
+              <tr><th>场景</th><th>用户要完成的任务</th><th>现有能力撑住的部分</th><th>断在哪一步</th><th>可补的创新点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>学习辅助</td><td>平板复习资料进 PC，生成复习计划、考点提要与模拟题</td><td>超级互联传文件、AI 笔记提炼高频考点</td><td>手写板书、错题截图识别不了，跨课程关联靠人</td><td>拍照即入库、按课程自动建标签</td></tr>
+              <tr><td>办公文档管理</td><td>对 Word / PPT / PDF 提问，定位关键页并生成周报</td><td>语义搜索定位到页、对文件总结</td><td>结果只能复制出去，再手工排一遍</td><td>一键转存为笔记模块、直出 Word / PPT</td></tr>
+              <tr><td>旅行规划</td><td>整合手机刷到的景点，结合日程偏好出方案</td><td>跨设备识别景点、结合偏好出方案</td><td>依赖多端同步，同步一断整条链路失效</td><td>多端实时同步与离线编辑</td></tr>
+              <tr><td>日常知识积累</td><td>把养生、菜谱、窍门存下来，用时能搜到</td><td>文本与文档入库、关键词检索</td><td>碎片信息存进去就沉底，不会自己长成体系</td><td>周期性自动汇总、知识清单推送</td></tr>
+              <tr><td>创意创作素材</td><td>按主题管素材，创作时按灵感调用</td><td>按标签分类、问答给灵感</td><td>素材之间的关系看不见，翻找靠记性</td><td>可视化知识图谱、节点拖拽重组</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:34px" data-reveal>
+          <h3 style="margin-bottom:16px">功能创新清单与优先级</h3>
+          <p>五项方向按“用户痛感 × 现有能力缺口”排序，不按实现难度或视觉新鲜度排序。</p>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <div class="timeline-item">
+            <h4>P0 · 图片识别与拍照入库</h4>
+            <p>拍照即提取文字与表格，再做图表转可编辑表格，识别结果允许人工校正。文件夹整体导入、思维导图与代码文件格式兼容并入这一项，本质都是降低建库门槛。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>P0 · 一键转存为笔记模块</h4>
+            <p>对话结果直接生成结构化笔记块，保留标题层级与列表归属，且可继续编辑。解决“输出方式单一、依赖复制粘贴”，把最后一步留在产品内。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>P1 · 可视化知识图谱</h4>
+            <p>节点可拖拽调整，点击节点回到原文；先做只读视图，再开放编辑。让“知识体系不直观”变成可看见、可探索的结构。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>P1 · 多端实时同步与离线编辑</h4>
+            <p>离线改动联网后合并且不覆盖云端版本，PC 端打开自动定位上次编辑位置。手机记、电脑上重排，不再靠微信传文件。</p>
+          </div>
+          <div class="timeline-item">
+            <h4>P2 · 结构模板与插件前置</h4>
+            <p>提供条目式、问答式、思维导图式模板；按使用习惯在问答界面直接露出插件按钮，不再让用户翻三层菜单。</p>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:24px" data-reveal>排序逻辑：<strong>图片读取决定什么能进来，一键转存决定什么能出去。</strong>这两项不做，五类场景的价值主张都闭不上环；周期性汇总依附图谱能力，不作为独立一期项。</div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="case-section section-tint" id="competitor">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">04</div>
+          <div>
+            <h2>竞品分析与取舍</h2>
+            <p>竞品分析的目的不是列全功能，而是判断“哪些能力不用跟，哪块空白必须占”。</p>
+          </div>
+        </div>
+
+        <div class="matrix-wrap" data-reveal>
+          <table class="matrix">
+            <thead>
+              <tr><th>产品</th><th>强项 · 能力层</th><th>短板 · 交付层</th><th>给天禧的判断</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ChatGPT</td><td>整理与长文压缩质量高</td><td>缺结构编辑，改不了标题层级和块结构</td><td>输出要可直接编辑，而不是一段好读的文本</td></tr>
+              <tr><td>Notion</td><td>AI 插件丰富，网址式输出便于分享</td><td>依赖插件，原生 AI 能力有限</td><td>插件要在主路径上，不能藏进菜单</td></tr>
+              <tr><td>豆包</td><td>本地模型响应快，总结覆盖全</td><td>建库步骤繁琐，不兼容文件夹</td><td>降低建库门槛，支持文件夹整体导入</td></tr>
+              <tr><td>Obsidian</td><td>双链与知识网络、关联可视化强</td><td>实时交互弱，重编辑轻问答</td><td>把图谱接到对话式交互上，不比拼图谱深度</td></tr>
+              <tr><td>Kimi</td><td>问题理解准确、回答有针对性</td><td>文档处理与知识可视化偏弱</td><td>理解力不是差异化点，不在这里堆资源</td></tr>
+              <tr><td>元宝</td><td>暂无明显突出项</td><td>意图识别差、回答宽泛无重点</td><td>反面参照：回答宽泛是知识库最致命的体验伤</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:34px" data-reveal>
+          <p>把六家放在一起看，最容易犯的错是把别人的强项当成威胁。它们的强项集中在能力层——整理、关联、理解；而用户抱怨的每一条都落在交付层：整理完改不了结构，关联建好了动不了节点，理解对了给不出能用的文件。</p>
+          <p>真正的空白区是：<strong>同时做到懂意图、看得懂图片、建得出结构、交得出文件。</strong>天禧的组合优势是端侧 + 多设备 + 办公套件，所以我建议不去跟 Kimi 比理解力，也不把图谱做得比 Obsidian 更深，只把自己场景里的这条链路打通。</p>
+        </div>
+
+        <div class="note" style="margin-top:24px" data-reveal>竞品结论来自单人体验与二手资料，用于确定方向；是否进入排期，还需要多用户样本与使用数据支撑。</div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="case-section" id="result">
+      <div class="container">
+        <div class="case-section-head" data-reveal>
+          <div class="num">05</div>
+          <div>
+            <h2>结果与可复用方法</h2>
+            <p>最后留下的不是一张功能清单，而是一套能迁移的需求判断方法。</p>
+          </div>
+        </div>
+        <div class="prose" data-reveal>
+          <p><strong>结论：</strong>AI 笔记下一版的重点不在增加场景，而在补齐“入库—整理—产出”两端：图片读取与一键转存是 P0，图谱与多端同步是 P1，模板与插件前置是 P2。五个场景的价值主张，要等这条链打通之后才成立。</p>
+          <p><strong>沉淀的方法：</strong>一是场景地图固定写清五列——用户任务、现有能力、断点、创新点、优先级依据；二是用“用户痛感 × 能力缺口”排序，而不是按好不好做、好不好看来排；三是竞品只看交付层空白，能力层优势不作为对标目标。这套结构后来也能用在别的 AI 功能规划上。</p>
+          <p><strong>证据口径与待验证：</strong>判断基于 100+ 份问卷与 12 场目标用户深度访谈：问卷用于看场景分布，访谈用于看任务链路与卡点，竞品实测用于找交付层空白。进入上线前还需验证两件事：中文手写与复杂图表的识别准确率是否达到可用门槛；一键转存生成的笔记结构，用户是否愿意二次编辑而不是推倒重写。</p>
+        </div>
+        <div class="chips" data-reveal>
+          <span class="chip">场景地图</span>
+          <span class="chip">痛感 × 缺口</span>
+          <span class="chip">交付层空白</span>
+          <span class="chip">P0 / P1 / P2</span>
+          <span class="chip">证据口径</span>
+        </div>
+        <div style="margin-top:34px" data-reveal>
+          <a class="btn btn-primary" href="teleop-docs.html">看另一个案例：文档架构调整 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="crowdsourcing-ui.html">数据平台功能重构 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="data-product.html">数采数据产品质量体系 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="../index.html#work">返回案例列表 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> 刘岩 · 产品经理求职作品集</span>
+      <span><a href="../index.html">返回首页</a> · <a href="mailto:ly3214746061@163.com">邮箱</a> · <a href="https://github.com/LY24038" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
