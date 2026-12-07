@@ -292,6 +292,7 @@ p { margin: 0 0 1em; }
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
+.experience-grid { grid-template-columns: repeat(2, 1fr); }
 .method-card {
   background: var(--bg);
   border: 1px solid var(--line);
@@ -827,6 +828,7 @@ p { margin: 0 0 1em; }
   .section { padding: 64px 0; }
   .hero { padding: 60px 0 56px; }
   .method-grid { grid-template-columns: 1fr; }
+  .experience-grid { grid-template-columns: 1fr; }
   .case-section-head { grid-template-columns: 1fr; gap: 8px; }
   .case-section-head .num { padding-top: 0; }
   .board-kpis { grid-template-columns: repeat(2, 1fr); }

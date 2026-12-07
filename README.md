@@ -14,7 +14,7 @@ cases/tianxi-ai-notes.html     案例 04：天禧智能体 AI 笔记（用户场
 cases/teleop-docs.html         案例 01：遥操作产品文档架构调整
 cases/crowdsourcing-ui.html    案例 02：遥操作数据管理众包平台功能重构与体验设计
 cases/data-product.html        案例 03：数采数据产品质量体系（竞品对标与验收口径）
-assets/css/style.css           样式（含明暗主题，引用 ?v=7 防缓存）
+assets/css/style.css           样式（含明暗主题，引用 ?v=8 防缓存）
 assets/js/main.js              交互：主题、导航、前后切换、令牌复制、状态机与权限矩阵演示
 assets/favicon.png             站点与页头品牌图形（PNG）
 favicon.ico                    站点图标（ICO，兼容旧浏览器）
